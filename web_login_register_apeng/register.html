@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar Akun</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="login-container">
+    <h2>Daftar Akun</h2>
+    <input type="text" id="regUsername" placeholder="Username">
+    <input type="password" id="regPassword" placeholder="Password">
+    <input type="password" id="regConfirm" placeholder="Konfirmasi Password">
+    <button onclick="register()">Daftar</button>
+    <p class="error" id="registerMessage"></p>
+    <p>Sudah punya akun? <a href="index.html">Login di sini</a></p>
+  </div>
+
+  <script>
+    function register() {
+      const user = document.getElementById("regUsername").value;
+      const pass = document.getElementById("regPassword").value;
+      const confirm = document.getElementById("regConfirm").value;
+      const msg = document.getElementById("registerMessage");
+
+      if (!user || !pass || !confirm) {
+        msg.style.color = "red";
+        msg.textContent = "Semua field harus diisi!";
+        return;
+      }
+
+      if (pass !== confirm) {
+        msg.style.color = "red";
+        msg.textContent = "Password tidak cocok!";
+        return;
+      }
+
+      localStorage.setItem("username", user);
+      localStorage.setItem("password", pass);
+      msg.style.color = "lightgreen";
+      msg.textContent = "Registrasi berhasil! Silakan login.";
+    }
+  </script>
+</body>
+</html>

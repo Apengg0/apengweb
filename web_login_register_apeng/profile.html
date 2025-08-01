@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profil Pengguna</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="login-container">
+    <h2>Profil Kamu</h2>
+    <p id="greeting">Selamat datang, <span id="userName">user</span>!</p>
+    <button onclick="goToWebsite()">Lanjut ke Web Apeng</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <script>
+    const user = localStorage.getItem("username");
+    if (!user) {
+      window.location.href = "index.html";
+    } else {
+      document.getElementById("userName").textContent = user;
+    }
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = "index.html";
+    }
+
+    function goToWebsite() {
+      window.location.href = "website.html";
+    }
+  </script>
+</body>
+</html>
